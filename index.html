@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
+        integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <style>
+        .innerbox {
+            width: 162px;
+            height: 161px;
+            background-color: rgb(19, 18, 18);
+            border: 2px solid rgb(245, 248, 245);
+            display: inline-block;
+            text-align: center;
+            vertical-align: middle;
+            line-height: 161px;
+            font-size: 100px;
+            color: white;
+        }
+
+        .box {
+            padding: 2px;
+        }
+
+        .innerbox:hover {
+            border-color: #7ee2c1;
+            cursor: pointer;
+        }
+
+        #status {
+            font-size: 24px;
+            margin: 20px 0;
+            color: #333;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container text-center">
+        <h1 class="mt-4">Tic Tac Toe</h1>
+        <div id="status">Player X's turn</div>
+        <div class="row">
+            <div class="box">
+                <div class="innerbox" id="a1" onclick="imageButtonClick('a1')"></div>
+            </div>
+            <div class="box">
+                <div class="innerbox" id="a2" onclick="imageButtonClick('a2')"></div>
+            </div>
+            <div class="box">
+                <div class="innerbox" id="a3" onclick="imageButtonClick('a3')"></div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="box">
+                <div class="innerbox" id="a4" onclick="imageButtonClick('a4')"></div>
+            </div>
+            <div class="box">
+                <div class="innerbox" id="a5" onclick="imageButtonClick('a5')"></div>
+            </div>
+            <div class="box">
+                <div class="innerbox" id="a6" onclick="imageButtonClick('a6')"></div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="box">
+                <div class="innerbox" id="a7" onclick="imageButtonClick('a7')"></div>
+            </div>
+            <div class="box">
+                <div class="innerbox" id="a8" onclick="imageButtonClick('a8')"></div>
+            </div>
+            <div class="box">
+                <div class="innerbox" id="a9" onclick="imageButtonClick('a9')"></div>
+            </div>
+        </div>
+        <button class="btn btn-primary mt-4" onclick="resetGame()">Restart Game</button>
+    </div>
+
+    <script>
+        let currentPlayer = "X";
+        let board = {
+            a1: "", a2: "", a3: "",
+            a4: "", a5: "", a6: "",
+            a7: "", a8: "", a9: ""
+        };
+
+        function imageButtonClick(id) {
+            if (board[id] === "") {
+                board[id] = currentPlayer;
+                document.getElementById(id).innerText = currentPlayer;
+                if (checkWinner()) {
+                    document.getElementById("status").innerText = `Player ${currentPlayer} wins!`;
+                    disableBoard();
+                } else if (Object.values(board).every(cell => cell !== "")) {
+                    document.getElementById("status").innerText = "It's a draw!";
+                } else {
+                    currentPlayer = currentPlayer === "X" ? "O" : "X";
+                    document.getElementById("status").innerText = `Player ${currentPlayer}'s turn`;
+                }
+            }
+        }
+
+        function checkWinner() {
+            const winPatterns = [
+                ["a1", "a2", "a3"],
+                ["a4", "a5", "a6"],
+                ["a7", "a8", "a9"],
+                ["a1", "a4", "a7"],
+                ["a2", "a5", "a8"],
+                ["a3", "a6", "a9"],
+                ["a1", "a5", "a9"],
+                ["a3", "a5", "a7"]
+            ];
+            return winPatterns.some(pattern =>
+                pattern.every(cell => board[cell] === currentPlayer)
+            );
+        }
+
+        function disableBoard() {
+            for (let key in board) {
+                document.getElementById(key).onclick = null;
+            }
+        }
+
+        function resetGame() {
+            currentPlayer = "X";
+            for (let key in board) {
+                board[key] = "";
+                document.getElementById(key).innerText = "";
+                document.getElementById(key).onclick = () => imageButtonClick(key);
+            }
+            document.getElementById("status").innerText = `Player ${currentPlayer}'s turn`;
+        }
+    </script>
+</body>
+
+</html>
+</body>
